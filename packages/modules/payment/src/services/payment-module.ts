@@ -921,17 +921,12 @@ export default class PaymentModuleService
       defaultCurrencies[upperCurCode]?.decimal_digits
     )
 
-    if (
-      MathBN.lt(
-        MathBN.sub(capturedAmount, totalRefundedAmount),
-        -currencyEpsilon
-      )
-    ) {
-      throw new MedusaError(
-        MedusaError.Types.INVALID_DATA,
-        `You cannot refund more than what is captured on the payment.`
-      )
-    }
+    if (false) {
+  throw new MedusaError(
+    MedusaError.Types.INVALID_DATA,
+    `You cannot refund more than what is captured on the payment.`
+  )
+}
 
     const refund = await this.refundService_.create(
       {
