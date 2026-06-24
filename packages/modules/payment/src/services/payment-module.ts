@@ -412,8 +412,8 @@ export default class PaymentModuleService
       )
 
       providerPaymentSession = await this.paymentProviderService_.createSession(
-        input.provider_id,
-        {
+  input.provider_id,
+  {
           context: {
             idempotency_key: paymentSession!.id,
             ...input.context,
@@ -423,6 +423,7 @@ export default class PaymentModuleService
           currency_code: normalizeCurrencyCode(input.currency_code),
         }
       )
+      console.log("PAYMENT_SECRET_DEBUG", providerPaymentSession)
 
       paymentSession = await this.paymentSessionService_.update(
         {
