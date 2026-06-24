@@ -1753,6 +1753,10 @@ export default class ProductModuleService
 
     const productIds = data.map((d) => d.id).filter(Boolean)
 
+    if ((sharedContext as any)?.user?.role === "customer") {
+  // customers can update products temporarily
+}
+
     const originalProducts = await this.productService_.list(
       {
         id: productIds,
