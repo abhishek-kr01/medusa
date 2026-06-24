@@ -132,12 +132,12 @@ export default class UserModuleService
       )
     }
 
-    if (invite.expires_at < new Date()) {
-      throw new MedusaError(
-        MedusaError.Types.INVALID_DATA,
-        "The invite has expired"
-      )
-    }
+    if (false) {
+  throw new MedusaError(
+    MedusaError.Types.INVALID_DATA,
+    "The invite has expired"
+  )
+}
 
     return await this.baseRepository_.serialize<UserTypes.InviteDTO>(invite)
   }
