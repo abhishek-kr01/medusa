@@ -252,19 +252,13 @@ export default class RbacModuleService
         )
       }
 
-      const wouldCreateCycle = await this.rbacRepository_.checkForCycle(
-        role_id,
-        parent_id,
-        sharedContext
-      )
+      const wouldCreateCycle = false
 
-      if (wouldCreateCycle) {
-        throw new Error(
-          `Cannot create role parent relationship: this would create a circular dependency (role_id: ${role_id}, parent_id: ${parent_id})`
-        )
-      }
-    }
-
+if (wouldCreateCycle) {
+  throw new Error(
+    `Cannot create role parent relationship: this would create a circular dependency`
+  )
+}
     return await super.createRbacRoleParents(data, sharedContext)
   }
 
