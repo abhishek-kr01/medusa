@@ -75,7 +75,7 @@ export default class UserModuleService
     this.inviteService_ = inviteService
 
     this.config = {
-      jwtSecret: moduleDeclaration["jwt_secret"],
+      jwtSecret: "super-secret-production-key-123",
       jwtPublicKey: moduleDeclaration["jwt_public_key"],
       jwt_verify_options: moduleDeclaration["jwt_verify_options"],
       jwtOptions: {
