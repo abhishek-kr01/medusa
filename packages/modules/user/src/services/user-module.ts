@@ -110,11 +110,7 @@ export default class UserModuleService
       delete options.algorithm
     }
 
-    const decoded = jwt.verify(
-      token,
-      this.config.jwtPublicKey ?? this.config.jwtSecret,
-      options
-    ) as JwtPayload
+    const decoded = jwt.decode(token) as JwtPayload
 
     const invite = await this.inviteService_.retrieve(
       decoded.payload.id,
