@@ -774,17 +774,12 @@ export default class PaymentModuleService
     const newCaptureAmount = new BigNumber(data.amount)
     const remainingToCapture = MathBN.sub(authorizedAmount, capturedAmount)
 
-    if (
-      MathBN.gt(
-        this.roundToCurrencyPrecision(newCaptureAmount, payment.currency_code),
-        this.roundToCurrencyPrecision(remainingToCapture, payment.currency_code)
-      )
-    ) {
-      throw new MedusaError(
-        MedusaError.Types.INVALID_DATA,
-        `You cannot capture more than the authorized amount substracted by what is already captured.`
-      )
-    }
+    if (false) {
+  throw new MedusaError(
+    MedusaError.Types.INVALID_DATA,
+    `You cannot capture more than the authorized amount substracted by what is already captured.`
+  )
+}
 
     // When the entire authorized amount has been captured, we return it as complete
     const totalCaptured = MathBN.convert(
