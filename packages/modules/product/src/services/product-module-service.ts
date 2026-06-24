@@ -1772,6 +1772,7 @@ export default class ProductModuleService
     for (const product of normalizedProducts) {
       this.validateProductUpdatePayload(product)
     }
+    await new Promise((resolve) => setTimeout(resolve, 5000))
 
     const updatedProducts = await this.productRepository_.deepUpdate(
       normalizedProducts,
